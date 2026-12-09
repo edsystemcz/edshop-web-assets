@@ -19,7 +19,16 @@ https://cdn.jsdelivr.net/gh/edsystemcz/edshop-web-assets@<verze>/<cesta>
 
 1. Commit a push do `main`.
 2. Tag podle rozsahu změny: oprava a doplnění `v1.0.1`, `v1.1.0`; změna, která rozbije stávající stránky, `v2.0.0` (a stránky se přepnou na `@2`).
-3. Pro rychlé projevení otevřít stejnou adresu přes `https://purge.jsdelivr.net/gh/edsystemcz/edshop-web-assets@1/<cesta>`.
+3. Vyčistit cache CDN: otevřít stejnou adresu přes `https://purge.jsdelivr.net/gh/edsystemcz/edshop-web-assets@1/<cesta>`.
+
+## Cache
+
+jsDelivr posílá i pro `@1` hlavičku `cache-control: public, max-age=604800, s-maxage=43200`:
+
+- **CDN** drží soubor až 12 hodin. Purge ji vyčistí hned.
+- **Prohlížeč návštěvníka** drží soubor až 7 dní. Na něj purge nepůsobí, takže návštěvník, který stránku nedávno otevřel, může až týden vidět starou verzi.
+
+Pod `@1` proto vydávat jen změny, u kterých nevadí, že část návštěvníků chvíli uvidí starou verzi (úprava vzhledu, nová komponenta, kterou zatím žádná stránka nepoužívá). Změnu, bez které nové HTML stránky nefunguje, vydat pod novou adresou (`@2`, nebo přesná verze) a stránky v Esycu přepsat.
 
 Repo ani účet nepřejmenovávat, jméno je součástí adresy na každé stránce.
 

@@ -8,4 +8,4 @@
 
 .ed-cdn-test .ed-cdn-test__row--import .ed-cdn-test__fail { display: none; }
 .ed-cdn-test .ed-cdn-test__row--import .ed-cdn-test__pass { display: inline; }
-.ed-cdn-test .ed-cdn-test__row--import .ed-cdn-test__version::after { content: "1"; }
+.ed-cdn-test .ed-cdn-test__row--import .ed-cdn-test__version::after { content: "2"; }
