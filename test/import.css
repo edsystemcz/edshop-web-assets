@@ -1,0 +1,11 @@
+@charset "UTF-8";
+
+/*
+  Test načítání CSS přes jsDelivr, způsob @import na začátku bloku <style>.
+  Testovací HTML je v soukromém repu edshop-web-pages, docs/jsdelivr-css-test.md.
+  Texty v `content` jen ASCII, stránka eD SHOPu je ve Windows-1250.
+*/
+
+.ed-cdn-test .ed-cdn-test__row--import .ed-cdn-test__fail { display: none; }
+.ed-cdn-test .ed-cdn-test__row--import .ed-cdn-test__pass { display: inline; }
+.ed-cdn-test .ed-cdn-test__row--import .ed-cdn-test__version::after { content: "1"; }
